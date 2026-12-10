@@ -1,0 +1,27 @@
+services:
+  feishu-rag-agent:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: enterprise-feishu-rag-agent
+    ports:
+      - "8080:8080"
+    env_file:
+      - .env.example
+    environment:
+      APP_KNOWLEDGE_DIR: /srv/app/knowledge_base
+      APP_DATA_DIR: /srv/app/data
+      APP_REPLAY_WINDOW_SEC: "300"
+      APP_MIN_CONFIDENCE: "0.22"
+    volumes:
+      - ./knowledge_base:/srv/app/knowledge_base:ro
+      - ./data:/srv/app/data
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s

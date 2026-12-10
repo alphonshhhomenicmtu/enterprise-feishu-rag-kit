@@ -1,0 +1,4 @@
+service_name,sla_tier,response_minutes,oncall_contact,notes
+办公网与VPN故障,P1,15,it_ops@synthetic-corp.example / 13800138001,24x7 核心网络故障响应
+财务ERP对账支持,P2,60,erp_admin@synthetic-corp.example / 13900139002,工作日 09:00-19:00 受理
+门禁与行政工位,P3,240,admin_desk@synthetic-corp.example / 13700137003,标准工单队列处理
